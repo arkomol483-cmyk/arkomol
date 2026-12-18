@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>English Learning | My Study Zone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #263445;
+    line-height: 1.7;
+}
+
+header {
+    background: #123b68;
+    color: white;
+    text-align: center;
+    padding: 32px 15px;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header p {
+    color: #dbeafe;
+    margin-top: 8px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px 18px;
+}
+
+h2 {
+    text-align: center;
+    color: #123b68;
+    margin-bottom: 24px;
+}
+
+/* MAIN CATEGORY BUTTONS */
+
+.category-btn,
+.topic-btn {
+    display: block;
+    width: 100%;
+    padding: 19px 20px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    color: #1d5b91;
+    font-size: 19px;
+    font-weight: bold;
+    text-align: left;
+    box-shadow: 0 3px 12px #00000012;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.category-btn:hover,
+.topic-btn:hover {
+    background: #e5f0ff;
+    transform: translateY(-2px);
+}
+
+.arrow {
+    float: right;
+    color: #123b68;
+}
+
+/* SUB OPTION BUTTONS */
+
+.topic-btn {
+    font-size: 17px;
+    padding: 17px 19px;
+}
+
+/* PAGE SETTINGS */
+
+.page {
+    display: none;
+}
+
+/* LESSON DESIGN */
+
+.description {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+    margin: 18px 0;
+}
+
+.description h3 {
+    color: #1d5b91;
+    margin-bottom: 8px;
+}
+
+.lesson-note {
+    background: #eaf2fc;
+    border-left: 4px solid #1d5b91;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 7px;
+}
+
+/* BACK BUTTON */
+
+.back {
+    display: block;
+    width: fit-content;
+    margin: 25px auto 10px;
+    background: #123b68;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.back:hover {
+    background: #1d5b91;
+}
+
+/* FOOTER */
+
+footer {
+    background: #092b50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:480px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    .category-btn {
+        font-size: 18px;
+    }
+
+    .topic-btn {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>English Learning Center</h1>
+    <p>Improve Your English Every Day</p>
+</header>
+
+<div class="container">
+
+<!-- MAIN MENU -->
+
+<section id="mainMenu" class="page" style="display:block">
+
+    <h2>Learn English Step by Step</h2>
+
+    <button class="category-btn"
+    onclick="openCategory('vocabulary')">
+        📚 Vocabulary <span class="arrow">➜</span>
+    </button>
+
+    <button class="category-btn"
+    onclick="openCategory('grammar')">
+        📝 English Grammar <span class="arrow">➜</span>
+    </button>
+
+    <button class="category-btn"
+    onclick="openCategory('spoken')">
+        🗣️ Spoken English <span class="arrow">➜</span>
+    </button>
+
+    <button class="category-btn"
+    onclick="openCategory('pronunciation')">
+        🎧 Pronunciation <span class="arrow">➜</span>
+    </button>
+
+    <button class="category-btn"
+    onclick="openCategory('sentence')">
+        ✍️ Sentence Making <span class="arrow">➜</span>
+    </button>
+
+    <button class="category-btn"
+    onclick="openCategory('reading')">
+        📖 Reading and Writing <span class="arrow">➜</span>
+    </button>
+
+    <a class="back" href="index.html"
+    style="text-decoration:none">
+        ← Back to Home
+    </a>
+
+</section>
+
+
+<!-- TOPIC MENU -->
+
+<section id="topicMenu" class="page">
+
+    <h2 id="categoryTitle"></h2>
+
+    <div id="topicButtons"></div>
+
+    <button class="back" onclick="goHome()">
+        ← Back to Categories
+    </button>
+
+</section>
+
+
+<!-- LESSON PAGE -->
+
+<section id="lessonPage" class="page">
+
+    <h2 id="lessonTitle"></h2>
+
+    <div class="description">
+
+        <h3>Lesson Overview</h3>
+
+        <p id="lessonDescription"></p>
+
+        <div class="lesson-note">
+
+            <strong>Learning Path</strong>
+
+            <p>
+                Read the topic carefully, understand its key ideas,
+                and practise making your own examples.
+                Detailed lesson notes and quizzes can be added
+                here topic by topic.
+            </p>
+
+        </div>
+
+    </div>
+
+    <button class="back" onclick="goTopics()">
+        ← Back to Topics
+    </button>
+
+</section>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 My Study Zone</p>
+    <p>Designed by Aninda</p>
+</footer>
+
+
+<script>
+
+/* ALL CATEGORY TOPICS */
+
+const categories = {
+
+    vocabulary: {
+        title: "📚 Vocabulary Topics",
+
+        topics: [
+
+            ["Daily Use Words",
+            "Learn common English words used in everyday life."],
+
+            ["Synonyms and Antonyms",
+            "Learn words with similar and opposite meanings."],
+
+            ["Parts of Speech",
+            "Understand the different classes of English words."],
+
+            ["Word Forms",
+            "Learn noun, verb, adjective and adverb forms of words."],
+
+            ["Phrasal Verbs",
+            "Learn common verb combinations and their meanings."],
+
+            ["Idioms and Phrases",
+            "Understand common idiomatic expressions and phrases."]
+
+        ]
+    },
+
+
+    grammar: {
+        title: "📝 English Grammar Topics",
+
+        topics: [
+
+            ["Tense",
+            "Learn Present, Past and Future Tense, their structures and uses."],
+
+            ["Parts of Speech",
+            "Study nouns, pronouns, verbs, adjectives, adverbs and other word classes."],
+
+            ["Voice Change",
+            "Learn Active Voice and Passive Voice with rules and examples."],
+
+            ["Narration",
+            "Learn Direct and Indirect Speech and how to change them."],
+
+            ["Sentence Structure",
+            "Understand the basic patterns used to form English sentences."],
+
+            ["Right Form of Verbs",
+            "Practise choosing the correct form of a verb in a sentence."],
+
+            ["Articles and Prepositions",
+            "Learn the correct use of articles and prepositions."],
+
+            ["Conditionals",
+            "Study zero, first, second and third conditional sentences."],
+
+            ["Transformation of Sentences",
+            "Practise changing sentence forms while keeping the meaning."],
+
+            ["Subject-Verb Agreement",
+            "Learn how a subject and its verb agree in a sentence."]
+
+        ]
+    },
+
+
+    spoken: {
+        title: "🗣️ Spoken English Topics",
+
+        topics: [
+
+            ["Daily Conversations",
+            "Practise everyday conversations in natural English."],
+
+            ["Common Expressions",
+            "Learn useful expressions for everyday communication."],
+
+            ["Asking Questions",
+            "Learn how to ask and answer questions naturally."],
+
+            ["Self Introduction",
+            "Learn how to introduce yourself clearly and confidently."],
+
+            ["Fluency Practice",
+            "Build speaking fluency through regular speaking practice."],
+
+            ["Conversation Situations",
+            "Practise English for common real-life situations."]
+
+        ]
+    },
+
+
+    pronunciation: {
+        title: "🎧 Pronunciation Topics",
+
+        topics: [
+
+            ["English Alphabet Sounds",
+            "Understand the sounds represented by English letters."],
+
+            ["Vowel and Consonant Sounds",
+            "Learn the main vowel and consonant sounds in English."],
+
+            ["Word Stress",
+            "Learn which syllable receives the main stress in a word."],
+
+            ["Sentence Stress",
+            "Understand how important words are stressed in sentences."],
+
+            ["Intonation",
+            "Learn rising and falling pitch patterns in spoken English."],
+
+            ["Connected Speech",
+            "Understand how sounds link together in natural speech."]
+
+        ]
+    },
+
+
+    sentence: {
+        title: "✍️ Sentence Making Topics",
+
+        topics: [
+
+            ["Basic Sentence Structure",
+            "Learn basic patterns such as Subject + Verb + Object."],
+
+            ["Affirmative Sentences",
+            "Learn how to make positive statements."],
+
+            ["Negative Sentences",
+            "Learn how to make negative statements correctly."],
+
+            ["Interrogative Sentences",
+            "Learn how to form different types of questions."],
+
+            ["Complex Sentences",
+            "Practise making sentences with dependent and independent clauses."],
+
+            ["Advanced Sentence Patterns",
+            "Explore a wider range of useful sentence patterns."]
+
+        ]
+    },
+
+
+    reading: {
+        title: "📖 Reading and Writing Topics",
+
+        topics: [
+
+            ["Reading Comprehension",
+            "Improve your ability to understand written passages."],
+
+            ["Paragraph Writing",
+            "Learn how to organise ideas into clear paragraphs."],
+
+            ["Summary Writing",
+            "Learn to express the main ideas of a passage briefly."],
+
+            ["Essay Writing",
+            "Develop essays with a clear introduction, body and conclusion."],
+
+            ["Email and Letter Writing",
+            "Learn useful formats for formal and informal writing."],
+
+            ["Creative Writing",
+            "Practise expressing ideas clearly and imaginatively."]
+
+        ]
+    }
+
+};
+
+
+/* SHOW SELECTED CATEGORY */
+
+function openCategory(id) {
+
+    const category = categories[id];
+
+    document.getElementById("categoryTitle").textContent =
+    category.title;
+
+    const list = document.getElementById("topicButtons");
+
+    list.innerHTML = "";
+
+    category.topics.forEach(function(topic, index) {
+
+        const button = document.createElement("button");
+
+        button.className = "topic-btn";
+
+        button.innerHTML =
+        (index + 1) + ". " + topic[0] +
+        ' <span class="arrow">➜</span>';
+
+        button.onclick = function() {
+
+            openLesson(topic[0], topic[1]);
+
+        };
+
+        list.appendChild(button);
+
+    });
+
+    showPage("topicMenu");
+
+}
+
+
+/* OPEN LESSON */
+
+function openLesson(title, description) {
+
+    document.getElementById("lessonTitle").textContent =
+    title;
+
+    document.getElementById("lessonDescription").textContent =
+    description;
+
+    showPage("lessonPage");
+
+}
+
+
+/* PAGE NAVIGATION */
+
+function showPage(id) {
+
+    document.querySelectorAll(".page").forEach(function(page) {
+
+        page.style.display = "none";
+
+    });
+
+    document.getElementById(id).style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* BACK TO TOPICS */
+
+function goTopics() {
+
+    showPage("topicMenu");
+
+}
+
+
+/* BACK TO MAIN MENU */
+
+function goHome() {
+
+    showPage("mainMenu");
+
+}
+
+</script>
+
+</body>
+</html>
